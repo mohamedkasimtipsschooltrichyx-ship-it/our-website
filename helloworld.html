@@ -1,0 +1,116 @@
+<html>
+<head>
+    <title>A FORM</title>
+    <style>
+        body {
+            background-color: rgb(218, 175, 107);
+        }
+        .container {
+            display: flex;
+            gap: 20px;
+            justify-content: flex-start
+        }
+        header {
+            border-color: rgb(52, 105, 158);
+            border-width: 2px;
+            border-style: solid;
+            flex: 1;
+            background-color: rgb(101, 75, 196);
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Verdana, sans-serif
+        }
+        aside {
+            flex: 1;
+            border-color: rgb(128, 255, 0);
+            border-width: 2px;
+            border-style: solid;
+            background-color: rgb(98, 212, 214);
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Verdana, sans-serif
+        }
+        form {
+            flex: 2;
+            border-color: rgb(106, 205, 139);
+            border-width: 2px;
+            border-style: solid;
+            background-color: rgb(207, 72, 72);
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Verdana, sans-serif
+        }
+        input {
+            background-color: rgb(179, 179, 54);
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Verdana, sans-serif
+        }
+        button {
+            background-color: rgb(4, 3, 3);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Verdana, sans-serif
+        }
+    </style>
+</head>
+<body>
+  <div class="container">
+  <header>
+    <h1>HELLO!</h1>
+  </header>
+  <form>
+    <h2>PLEASE ENTER YOUR MAXIMUM MARK FOR ALL OF YOUR EXAMS</h2>
+    <input type="text" name="maxmarks" id="max"><br><br>
+    <h2>ENGLISH MARKS</h2>
+    <input type="text" name="english" id="aaaa"><br><br>
+    <h2>MATH MARKS</h2>
+    <input type="text" name="math" id="bbbb"><br><br>
+    <h2>SCIENCE MARKS</h2>
+    <input type="text" name="science" id="cccc"><br><br>
+    <button id="submit">SUBMIT</button><br><br><p id="result"></p>
+    <meter id="meter"></meter>
+  </form>
+  <aside>
+    <h2>INSTRUCTIONS:</h2>
+    <p>1. PLEASE ENTER YOUR MARKS IN THE RESPECTIVE FIELDS.</p>
+    <p>2. CLICK THE SUBMIT BUTTON TO CALCULATE THE TOTAL AND AVERAGE MARKS.</p>
+    <p>3. THE RESULTS WILL BE DISPLAYED OVER THERE</p><br><br>
+    <p>YOU LIKE THIS WEB? ; YES OR NO</p>
+    <input id="like" list="yesorno">
+    <datalist id="yesorno">
+      <option value="YES">
+      <option value="NO">
+    </datalist>
+    <br><br><hr>
+    <details>
+      <summary><p>SOME CONCLUSIONS YOU MAKE FROM MY WORK</p></summary>
+      I AM SMART<br>
+      I AM GOOD IN CODING <br>
+      I AM A GOOD DEVELOPER <br>
+    </details>
+  </aside>
+  </div>
+  <script>
+  let a = document.getElementById("aaaa");
+  let b = document.getElementById("bbbb");
+  let c = document.getElementById("cccc");
+  let submit = document.getElementById("submit");
+  let result = document.getElementById("result");
+  submit.onclick = function(event) {
+    event.preventDefault(); 
+    let englishMarks = parseInt(a.value) || 0;
+    let mathMarks = parseInt(b.value) || 0;
+    let scienceMarks = parseInt(c.value) || 0;
+    let totalMarks = englishMarks + mathMarks + scienceMarks;
+    result.textContent = "TOTAL MARKS: " + totalMarks;
+    let avgMarks = totalMarks / 3;
+    result.textContent += " | AVERAGE MARKS: "+ "\n" + avgMarks;
+    let meter = document.getElementById("meter");
+    let maxMarks = parseInt(document.getElementById("max").value) || 0;
+    meter.value = totalMarks;
+    meter.max = maxMarks;
+    meter.low = maxMarks * 0.3;
+    meter.high = maxMarks * 0.7;
+    meter.optimum = maxMarks * 0.9;
+  }
+</script>
+
+
+
+</body>
+</html>
